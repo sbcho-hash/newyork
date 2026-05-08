@@ -1,0 +1,22 @@
+{
+  "name": "NYC 여행 가이드 · 회화 · 맛집",
+  "short_name": "NYC 가이드",
+  "description": "뉴욕 여행 랜드마크, 회화, 맛집, 안전 팁을 담은 현장용 PWA",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f8ff",
+  "theme_color": "#0f3b82",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

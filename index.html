@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f3b82" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NYC 여행 가이드" />
+  <title>NYC 여행 가이드 · 회화 · 맛집</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <style>
+    :root {
+      --bg:#f5f8ff; --card:#ffffff; --ink:#111827; --muted:#657189; --line:#dce5f6;
+      --blue:#0f3b82; --blue2:#185abc; --sky:#e9f1ff; --yellow:#ffe7a3; --red:#d94848;
+      --green:#0f766e; --shadow: 0 10px 24px rgba(15,59,130,.12);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#e9f1ff,#f8fbff 45%,#f5f8ff);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR',Arial,sans-serif;color:var(--ink);}
+    .app{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:92px;}
+    header{position:sticky;top:0;z-index:20;padding:env(safe-area-inset-top) 16px 12px;background:rgba(245,248,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(220,229,246,.7)}
+    .hero{padding:14px 0 8px;}
+    .eyebrow{font-size:12px;font-weight:800;color:var(--blue2);letter-spacing:.08em;text-transform:uppercase}
+    h1{font-size:24px;line-height:1.16;margin:6px 0 7px;font-weight:900;letter-spacing:-.03em}
+    .sub{font-size:14px;color:var(--muted);line-height:1.45}
+    .searchbar{display:flex;gap:8px;margin-top:12px}
+    input,textarea,select{font:inherit;border:1px solid var(--line);background:white;border-radius:14px;padding:12px;color:var(--ink);outline:none;}
+    input:focus,textarea:focus,select:focus{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(24,90,188,.12)}
+    .searchbar input{width:100%;}
+    main{padding:14px 14px 0}
+    .section-title{display:flex;align-items:end;justify-content:space-between;margin:20px 4px 10px}
+    .section-title h2{font-size:18px;margin:0;font-weight:900;letter-spacing:-.02em}
+    .section-title small{color:var(--muted);font-size:12px}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .quick{display:flex;flex-direction:column;gap:7px;padding:14px;border-radius:20px;background:white;box-shadow:var(--shadow);border:1px solid rgba(220,229,246,.8);min-height:108px;text-decoration:none;color:inherit}
+    .quick b{font-size:15px}
+    .quick span{font-size:12.5px;color:var(--muted);line-height:1.35}
+    .pillrow{display:flex;gap:8px;overflow:auto;padding:2px 2px 10px;scrollbar-width:none}
+    .pillrow::-webkit-scrollbar{display:none}
+    .pill{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--blue);font-weight:800;border-radius:999px;padding:9px 12px;font-size:13px}
+    .pill.active{background:var(--blue);color:white;border-color:var(--blue)}
+    .card{background:var(--card);border:1px solid rgba(220,229,246,.95);border-radius:22px;box-shadow:var(--shadow);padding:15px;margin:10px 0}
+    .card-top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+    .badge{display:inline-flex;border-radius:999px;background:var(--sky);color:var(--blue);font-size:12px;font-weight:900;padding:6px 9px;margin-bottom:7px}
+    .name{font-size:19px;font-weight:900;letter-spacing:-.03em;margin:0 0 5px}
+    .tag{font-size:13px;color:var(--green);font-weight:800}
+    .desc{font-size:14px;color:#303948;line-height:1.55;margin:11px 0}
+    .meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+    .meta div{background:#f7faff;border:1px solid var(--line);border-radius:14px;padding:10px}
+    .meta b{display:block;font-size:11px;color:var(--muted);margin-bottom:3px}
+    .meta span{font-size:13px;font-weight:800;line-height:1.35}
+    .tips{margin:10px 0 0;padding-left:18px;color:#334155;font-size:13px;line-height:1.55}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .btn{appearance:none;border:0;border-radius:14px;padding:11px 12px;font-weight:900;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+    .btn.primary{background:var(--blue);color:white}
+    .btn.secondary{background:var(--sky);color:var(--blue)}
+    .btn.light{background:#f4f6fb;color:#263244;border:1px solid var(--line)}
+    .btn.warn{background:#fff4e0;color:#8a4b00}
+    .restaurant .name{font-size:18px}
+    .price{font-size:12px;font-weight:900;color:#945800;background:#fff4d6;border-radius:999px;padding:5px 8px;display:inline-flex}
+    .phrase-card{padding:16px;border-radius:24px;background:white;border:1px solid var(--line);box-shadow:var(--shadow);margin:10px 0}
+    .ko{font-size:15px;color:var(--muted);font-weight:700;margin-bottom:6px}
+    .en{font-size:22px;font-weight:950;line-height:1.18;letter-spacing:-.03em;margin:4px 0 8px}
+    .pron{font-size:14px;color:#334155;background:#f8fbff;border:1px solid var(--line);padding:9px;border-radius:13px}
+    .favorite{border:0;background:#fff3c4;color:#735400;border-radius:999px;padding:8px 10px;font-weight:900}
+    .favorite.on{background:#ffd75e;color:#3b2a00}
+    .panel{display:none}
+    .panel.active{display:block}
+    nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:30}
+    .tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+    .tab{border:0;background:transparent;border-radius:16px;padding:8px 3px;color:#617089;font-size:11px;font-weight:900;display:flex;flex-direction:column;align-items:center;gap:3px}
+    .tab span:first-child{font-size:19px}
+    .tab.active{background:var(--blue);color:white}
+    .modal{position:fixed;inset:0;background:rgba(3,10,25,.74);z-index:60;display:none;align-items:center;justify-content:center;padding:18px}
+    .modal.active{display:flex}
+    .modal-card{background:white;border-radius:28px;width:100%;max-width:500px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+    .bigtext{font-size:34px;line-height:1.16;font-weight:950;letter-spacing:-.04em;text-align:center;margin:20px 0;color:#071c43}
+    .bigko{text-align:center;color:var(--muted);font-weight:800}
+    .close{width:100%;margin-top:14px}
+    .note-box{background:white;border:1px solid var(--line);border-radius:20px;padding:14px;margin:10px 0;box-shadow:var(--shadow)}
+    textarea{width:100%;min-height:88px;resize:vertical}
+    .mini{font-size:12px;color:var(--muted);line-height:1.45}
+    .empty{text-align:center;color:var(--muted);font-size:14px;padding:30px 10px}
+    .source-note{font-size:11px;color:var(--muted);line-height:1.45;margin:16px 5px 8px}
+    .chipline{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+    .chip{font-size:11px;background:#f2f6ff;color:#24406b;border:1px solid #dce7fb;border-radius:999px;padding:5px 8px;font-weight:800}
+    .danger{border-left:5px solid var(--red)}
+    .copyToast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:#111827;color:white;padding:10px 14px;border-radius:999px;font-weight:800;font-size:13px;display:none;z-index:100}
+    .copyToast.show{display:block}
+    @media (max-width:360px){.en{font-size:20px}.bigtext{font-size:30px}.grid2{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="hero">
+    <div class="eyebrow">NYC WOMEN 2 TRAVEL KIT</div>
+    <h1>뉴욕 여행 가이드<br/>랜드마크 · 회화 · 맛집</h1>
+    <div class="sub">여자 2명이 뉴욕 곳곳을 다니며 바로 보기 좋게 만든 현장용 PWA입니다. 비용은 변동될 수 있어 예약 전 공식 링크를 확인하세요.</div>
+    <div class="searchbar"><input id="globalSearch" placeholder="랜드마크, 맛집, 회화 검색 예: 택시, 피자, 센트럴파크" /></div>
+  </div>
+</header>
+<main>
+  <section id="home" class="panel active">
+    <div class="section-title"><h2>바로 쓰는 메뉴</h2><small>현장용</small></div>
+    <div class="grid2">
+      <button class="quick" onclick="goTab('guide')"><b>🗽 랜드마크 가이드</b><span>설명, 예상 비용, 소요시간, 지도 연결</span></button>
+      <button class="quick" onclick="goTab('phrase')"><b>💬 여행 회화</b><span>크게 보여주기·영어 듣기·복사</span></button>
+      <button class="quick" onclick="goTab('food')"><b>🍕 맛집 추천</b><span>Google Maps 바로 열기</span></button>
+      <button class="quick" onclick="goTab('safety')"><b>🛟 안전·교통</b><span>여자 2명 여행 체크포인트</span></button>
+      <button class="quick" onclick="goTab('fav')"><b>⭐ 즐겨찾기</b><span>자주 쓰는 회화만 모아보기</span></button>
+    </div>
+
+    <div class="section-title"><h2>오늘 급할 때</h2><small>큰 글씨 가능</small></div>
+    <div id="urgentPhrases"></div>
+
+    <div class="section-title"><h2>추천 동선</h2><small>처음 뉴욕</small></div>
+    <div class="card">
+      <span class="badge">Day 1 Midtown</span>
+      <h3 class="name">도착 후 가볍게 뉴욕 분위기</h3>
+      <p class="desc">호텔 체크인 → Grand Central Terminal → SUMMIT 또는 Top of the Rock → Times Square 야경 → Koreatown 또는 Joe’s Pizza</p>
+      <div class="actions"><a class="btn secondary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Grand+Central+Terminal+SUMMIT+One+Vanderbilt+Times+Square">지도에서 보기</a></div>
+    </div>
+    <div class="card">
+      <span class="badge">Day 2 Classic NYC</span>
+      <h3 class="name">랜드마크 중심 코스</h3>
+      <p class="desc">Statue of Liberty 오전 → 9/11 Memorial & Oculus → Brooklyn Bridge 도보 → DUMBO → Time Out Market</p>
+      <div class="actions"><a class="btn secondary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Statue+City+Cruises+Battery+Park+9%2F11+Memorial+Brooklyn+Bridge+DUMBO">지도에서 보기</a></div>
+    </div>
+    <div class="card">
+      <span class="badge">Day 3 Park & Museum</span>
+      <h3 class="name">센트럴파크와 미술관</h3>
+      <p class="desc">Central Park 산책 → The Met 또는 AMNH → Levain Bakery → Fifth Avenue/MoMA → Rockefeller Center</p>
+      <div class="actions"><a class="btn secondary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Central+Park+The+Met+Levain+Bakery+MoMA+Rockefeller+Center">지도에서 보기</a></div>
+    </div>
+  </section>
+
+  <section id="guide" class="panel">
+    <div class="section-title"><h2>랜드마크 가이드</h2><small id="guideCount"></small></div>
+    <div class="pillrow" id="areaFilters"></div>
+    <div id="landmarkList"></div>
+  </section>
+
+  <section id="phrase" class="panel">
+    <div class="section-title"><h2>여행 회화</h2><small id="phraseCount"></small></div>
+    <div class="pillrow" id="phraseFilters"></div>
+    <div id="phraseList"></div>
+  </section>
+
+  <section id="food" class="panel">
+    <div class="section-title"><h2>맛집 추천</h2><small id="foodCount"></small></div>
+    <div class="pillrow" id="foodFilters"></div>
+    <div id="restaurantList"></div>
+  </section>
+
+  <section id="safety" class="panel">
+    <div class="section-title"><h2>안전·교통</h2><small>여자 2명 여행 기준</small></div>
+    <div class="card danger">
+      <span class="badge">Emergency</span>
+      <h3 class="name">미국 긴급전화는 911</h3>
+      <p class="desc">위급 상황에서는 주변 가게·호텔·역무원에게 “Please call 911.”이라고 말하세요.</p>
+      <div class="actions"><button class="btn primary" onclick="openBig('Please call 911.', '911에 전화해 주세요.')">크게 보여주기</button><button class="btn secondary" onclick="speak('Please call 911.')">듣기</button></div>
+    </div>
+    <div id="safetyTips"></div>
+    <div class="section-title"><h2>교통 메모</h2><small>기본 정보</small></div>
+    <div id="transitList"></div>
+    <div class="note-box">
+      <b>내 여행 메모</b>
+      <p class="mini">호텔 주소, 예약번호, 알레르기, 동행자 연락처 등을 저장하세요. 이 기기 안에만 저장됩니다.</p>
+      <textarea id="myMemo" placeholder="예: Hotel address / reservation number / emergency contact"></textarea>
+      <div class="actions"><button class="btn primary" onclick="saveMemo()">메모 저장</button><button class="btn light" onclick="clearMemo()">지우기</button></div>
+    </div>
+  </section>
+
+  <section id="fav" class="panel">
+    <div class="section-title"><h2>즐겨찾기</h2><small>자주 쓸 문장</small></div>
+    <div id="favoriteList"></div>
+  </section>
+  <div class="source-note">정보 기준일: 2026-05-08. 입장료·운영시간·식당 영업 여부는 변동될 수 있으므로 예약/방문 직전 공식 사이트와 Google Maps에서 다시 확인하세요.</div>
+</main>
+<nav>
+  <div class="tabs">
+    <button class="tab active" data-tab="home"><span>🏠</span>홈</button>
+    <button class="tab" data-tab="guide"><span>🗽</span>가이드</button>
+    <button class="tab" data-tab="phrase"><span>💬</span>회화</button>
+    <button class="tab" data-tab="food"><span>🍕</span>맛집</button>
+    <button class="tab" data-tab="safety"><span>🛟</span>안전</button>
+    <button class="tab" data-tab="fav"><span>⭐</span>저장</button>
+  </div>
+</nav>
+</div>
+<div class="modal" id="bigModal" onclick="if(event.target.id==='bigModal') closeBig()">
+  <div class="modal-card">
+    <div class="bigko" id="modalKo"></div>
+    <div class="bigtext" id="modalText"></div>
+    <div class="actions">
+      <button class="btn primary" style="flex:1" onclick="speak(document.getElementById('modalText').innerText)">영어 듣기</button>
+      <button class="btn secondary" style="flex:1" onclick="copyText(document.getElementById('modalText').innerText)">복사</button>
+    </div>
+    <button class="btn light close" onclick="closeBig()">닫기</button>
+  </div>
+</div>
+<div class="copyToast" id="toast">복사했어요</div>
+<script>
+const DATA = {"landmarks": [{"area": "Midtown", "name": "Times Square", "tag": "야경·브로드웨이·사진", "budget": "무료", "time": "30분~1시간", "best": "해질 무렵~밤. 단, 늦은 밤에는 큰길 위주로 이동", "desc": "뉴욕의 상징적인 전광판 거리. 첫날 도착 후 “뉴욕에 왔다”는 분위기를 느끼기 좋습니다. 사진은 붉은 계단 근처, Broadway와 7th Ave가 만나는 구역이 무난합니다.", "tips": ["소매치기·호객·캐릭터 팁 요구에 주의하세요.", "사진 찍어주겠다는 사람에게 휴대폰을 넘기지 않는 편이 안전합니다.", "브로드웨이 공연 전후로 사람이 많아 여성 2인 여행에도 비교적 동선이 편합니다."], "map": "Times Square, New York, NY", "official": "https://www.timessquarenyc.org/", "nearFood": ["Los Tacos No. 1 Times Square", "Junior’s Restaurant & Bakery Times Square", "Joe’s Pizza Times Square"], "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Times%20Square%2C%20New%20York%2C%20NY", "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=Times%20Square%2C%20New%20York%2C%20NY"}, {"area": "Midtown", "name": "Top of the Rock", "tag": "전망대·센트럴파크뷰", "budget": "공식 사이트 기준 변동제 / 약 $40대부터", "time": "1~1.5시간", "best": "해질 무렵은 인기가 많아 사전 예약 추천", "desc": "록펠러센터 전망대. 센트럴파크와 엠파이어 스테이트 빌딩을 같이 보기 좋아 사진 만족도가 높은 편입니다.", "tips": ["날씨가 흐리면 전망 만족도가 크게 떨어집니다.", "해질녘 시간대는 추가요금 또는 매진 가능성이 있어 미리 확인하세요.", "근처에 St. Patrick’s Cathedral, Fifth Avenue가 있어 묶기 좋습니다."], "map": "Top of the Rock, New York, NY", "official": "https://www.rockefellercenter.com/tickets/top-of-the-rock-observation-deck/", "nearFood": ["Magnolia Bakery Rockefeller Center", "Black Seed Bagels Rockefeller Center", "Urban Hawker NYC"], "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Top%20of%20the%20Rock%2C%20New%20York%2C%20NY", "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=Top%20of%20the%20Rock%2C%20New%20York%2C%20NY"}, {"area": "Midtown", "name": "Empire State Building", "tag": "클래식 전망대", "budget": "86층 기준 약 $44부터 / 수수료 별도 가능", "time": "1~1.5시간", "best": "밤 야경 또는 이른 오전. 피크 시간은 대기 가능", "desc": "뉴욕을 대표하는 마천루. 건물 자체가 랜드마크라 내부 전시와 전망대를 함께 보는 코스입니다.", "tips": ["102층은 가격이 많이 올라가므로 예산 우선순위를 정하세요.", "전망대는 한 곳만 간다면 Top of the Rock/SUMMIT/Edge와 비교 후 선택하세요.", "예약 시간보다 조금 일찍 도착하는 편이 좋습니다."], "map": "Empire State Building, New York, NY", "official": "https://www.esbnyc.com/buy-tickets", "nearFood": ["Koreatown NYC restaurants", "Her Name is Han NYC", "Woorijip NYC"], "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Empire%20State%20Building%2C%20New%20York%2C%20NY", "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=Empire%20State%20Building%2C%20New%20York%2C%20NY"}, {"area": "Midtown", "name": "SUMMIT One Vanderbilt", "tag": "전망대·거울룸·사진", "budget": "공식 사이트 기준 약 $39~$44부터 / 온라인 수수료 가능", "time": "1.5~2시간", "best": "밝은 시간대는 사진, 해질녘은 분위기", "desc": "거울·유리·빛을 활용한 체험형 전망대. 사진 찍기 좋아 여성 2인 여행 코스로 만족도가 높은 편입니다.", "tips": ["치마보다는 바지/편한 복장이 좋습니다. 바닥 반사 공간이 있습니다.", "선글라스가 있으면 눈부심을 줄이는 데 도움이 됩니다.", "Grand Central Terminal과 바로 묶기 좋습니다."], "map": "SUMMIT One Vanderbilt, New York, NY", "official": "https://summitov.com/tickets/", "nearFood": ["Grand Central Oyster Bar", "Urbanspace Vanderbilt", "Bryant Park Grill"], "mapsUrl": "https://www.google.com/maps/search/?api=1&query=SUMMIT%20One%20Vanderbilt%2C%20New%20York%2C%20NY", "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=SUMMIT%20One%20Vanderbilt%2C%20New%20York%2C%20NY"}, {"area": "Midtown", "name": "Grand Central Terminal", "tag": "역사·실내·사진", "budget": "무료", "time": "20~40분", "best": "비 오거나 추운 날 동선에 넣기 좋음", "desc": "천장 별자리 그림과 웅장한 홀로 유명한 터미널. 이동 중 들르기 좋은 실내 랜드마크입니다.", "tips": ["중앙 홀에서 위쪽 천장을 보고 사진 촬영.", "Whispering Gallery는 두 사람이 대각선 기둥에 서서 소리 전달을 체험할 수 있습니다.", "SUMMIT One Vanderbilt와 도보권입니다."], "map": "Grand Central Terminal, New York, NY", "official": "https://www.grandcentralterminal.com/", "nearFood": ["Grand Central Oyster Bar", "Magnolia Bakery Grand Central", "Urbanspace Vanderbilt"], "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Grand%20Central%20Terminal%2C%20New%20York%2C%20NY", "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=Grand%20Central%20Terminal%2C%20New%20York%2C%20NY"}, {"area": "Upper Manhattan", "name": "Central Park", "tag": "산책·피크닉·사진", "budget": "무료", "time": "1~3시간", "best": "오전~해질 전. 밤 늦게 깊은 공원 안쪽은 피하기", "desc": "맨해튼 한가운데 있는 대형 공원. Bethesda Terrace, Bow Bridge, The Mall, Sheep Meadow가 대표 포인트입니다.", "tips": ["여성 2인이라도 해진 뒤에는 큰길·사람 많은 구역 위주로 이동하세요.", "걷는 구간이 길어 편한 신발 필수.", "The Met, AMNH, Fifth Avenue와 함께 묶기 좋습니다."], "map": "Bethesda Terrace, Central Park, New York, NY", "official": "https://www.centralparknyc.org/", "nearFood": ["Levain Bakery Upper West Side", "Sarabeth’s Central Park South", "Ess-a-Bagel Midtown"], "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Bethesda%20Terrace%2C%20Central%20Park%2C%20New%20York%2C%20NY", "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=Bethesda%20Terrace%2C%20Central%20Park%2C%20New%20York%2C%20NY"}, {"area": "Upper East Side", "name": "The Metropolitan Museum of Art", "tag": "미술관·센트럴파크", "budget": "성인 일반 약 $30", "time": "2~4시간", "best": "오전 입장 추천. 규모가 커서 보고 싶은 섹션만 선택", "desc": "세계적인 미술관. 유럽 회화, 이집트관, 코스튬 인스티튜트, 루프탑 시즌 전시 등이 유명합니다.", "tips": ["전체를 다 보려 하지 말고 3~4개 섹션만 정하세요.", "센트럴파크 산책과 묶기 좋습니다.", "가방 검사 대기 가능성이 있습니다."], "map": "The Metropolitan Museum of Art, New York, NY", "official": "https://www.metmuseum.org/plan-your-visit", "nearFood": ["Sant Ambroeus Madison Ave", "Levain Bakery Upper East Side", "Lady M Cake Boutique Madison Ave"], "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The%20Metropolitan%20Museum%20of%20Art%2C%20New%20York%2C%20NY", "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=The%20Metropolitan%20Museum%20of%20Art%2C%20New%20York%2C%20NY"}, {"area": "Midtown", "name": "MoMA", "tag": "현대미술·실내", "budget": "성인 일반 약 $30", "time": "1.5~3시간", "best": "비 오는 날/추운 날 추천", "desc": "반 고흐, 피카소, 모네 등 현대미술 대표 작품을 볼 수 있는 미술관입니다. Midtown 동선에 넣기 쉽습니다.", "tips": ["인기 작품 앞은 사람이 많아 사진 대기 가능.", "록펠러센터·5번가 쇼핑과 묶기 좋습니다.", "무료/할인 시간은 대상 조건이 있을 수 있어 공식 안내 확인."], "map": "The Museum of Modern Art, New York, NY", "official": "https://www.moma.org/visit/", "nearFood": ["The Modern NYC", "Urban Hawker NYC", "Magnolia Bakery Rockefeller Center"], "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The%20Museum%20of%20Modern%20Art%2C%20New%20York%2C%20NY", "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=The%20Museum%20of%20Modern%20Art%2C%20New%20York%2C%20NY"}, {"area": "Upper West Side", "name": "American Museum of Natural History", "tag": "자연사·공룡·실내", "budget": "성인 일반 약 $37", "time": "2~3시간", "best": "비 오는 날/추운 날, 오전 입장 추천", "desc": "공룡 화석, 우주관, 자연사 전시로 유명한 대형 박물관입니다. 영화 배경지 느낌으로 즐기기 좋습니다.", "tips": ["센트럴파크 서쪽 산책과 묶기 좋습니다.", "어린이 단체가 많은 시간대에는 붐빌 수 있습니다.", "유료 특별전은 별도 티켓이 필요할 수 있습니다."], "map": "American Museum of Natural History, New York, NY", "official": "https://www.amnh.org/plan-your-visit", "nearFood": ["Levain Bakery Upper West Side", "Jacob’s Pickles", "Shake Shack Upper West Side"], "mapsUrl": "https://www.google.com/maps/search/?api=1&query=American%20Museum%20of%20Natural%20History%2C%20New%20York%2C%20NY", "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=American%20Museum%20of%20Natural%20History%2C%20New%20York%2C%20NY"}, {"area": "Lower Manhattan", "name": "Statue of Liberty & Ellis Island", "tag": "자유의 여신상·페리", "budget": "공식 페리 성인 약 $26부터 / 왕관·받침대 추가 가능", "time": "반나절", "best": "오전 첫 배 추천. 길거리 비공식 티켓 판매 주의", "desc": "뉴욕의 대표 상징. 자유의 여신상과 이민사 박물관이 있는 Ellis Island를 함께 방문합니다.", "tips": ["공식 판매처는 Statue City Cruises입니다. 길거리 호객 티켓은 피하세요.", "왕관 입장은 제한적이므로 일찍 예약해야 합니다.", "바람이 강할 수 있어 겉옷 준비."], "map": "Statue City Cruises Battery Park, New York, NY", "official": "https://www.cityexperiences.com/new-york/city-cruises/statue/", "nearFood": ["Fraunces Tavern", "Los Tacos No. 1 Tribeca", "Eataly NYC Downtown"], "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Statue%20City%20Cruises%20Battery%20Park%2C%20New%20York%2C%20NY", "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=Statue%20City%20Cruises%20Battery%20Park%2C%20New%20York%2C%20NY"}, {"area": "Lower Manhattan", "name": "One World Observatory & 9/11 Memorial", "tag": "전망대·추모공간", "budget": "One World Observatory 약 $44부터 / Memorial 야외는 무료", "time": "1.5~3시간", "best": "낮에는 항구·브루클린 방향 전망이 좋음", "desc": "뉴욕의 역사와 현재를 함께 볼 수 있는 코스. One World Observatory는 높은 전망, 9/11 Memorial은 조용히 둘러보는 추모 공간입니다.", "tips": ["Memorial 구역은 조용하고 예의 있게 관람하세요.", "Oculus, Brookfield Place와 묶기 좋습니다.", "Museum은 별도 티켓과 시간이 필요합니다."], "map": "One World Observatory, New York, NY", "official": "https://www.oneworldobservatory.com/buy-tickets/", "nearFood": ["Eataly NYC Downtown", "Joe’s Pizza Fulton", "Le District NYC"], "mapsUrl": "https://www.google.com/maps/search/?api=1&query=One%20World%20Observatory%2C%20New%20York%2C%20NY", "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=One%20World%20Observatory%2C%20New%20York%2C%20NY"}, {"area": "Brooklyn", "name": "Brooklyn Bridge & DUMBO", "tag": "브릿지·맨해튼뷰·사진", "budget": "무료", "time": "1.5~3시간", "best": "오전 또는 해질녘. 야간은 사람 많은 동선 위주", "desc": "브루클린 브릿지를 걸으며 맨해튼 스카이라인을 볼 수 있는 필수 코스. DUMBO의 Washington Street 사진 포인트가 유명합니다.", "tips": ["다리 위 자전거 동선에 주의하세요.", "DUMBO는 카페·피자·강변 산책 코스로 좋습니다.", "밤에는 지하철역까지 큰길로 이동하세요."], "map": "Brooklyn Bridge, New York, NY", "official": "https://www.nyc.gov/html/dot/html/infrastructure/brooklyn-bridge.shtml", "nearFood": ["Time Out Market New York", "Juliana’s Pizza", "Cecconi’s Dumbo"], "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Brooklyn%20Bridge%2C%20New%20York%2C%20NY", "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=Brooklyn%20Bridge%2C%20New%20York%2C%20NY"}, {"area": "Chelsea", "name": "High Line & Chelsea Market", "tag": "산책·마켓·간식", "budget": "High Line 무료 / 식비 별도", "time": "1.5~3시간", "best": "오후 산책 후 Chelsea Market 식사", "desc": "옛 고가철도를 공원으로 바꾼 산책로와 실내 마켓을 함께 즐기는 코스. 날씨가 좋은 날 만족도가 높습니다.", "tips": ["Chelsea Market은 식사 선택지가 많지만 붐빕니다.", "The Vessel, Little Island, Whitney Museum과 묶기 좋습니다.", "화장실 위치를 미리 확인하면 편합니다."], "map": "Chelsea Market, New York, NY", "official": "https://www.thehighline.org/", "nearFood": ["Los Tacos No. 1 Chelsea Market", "Cull & Pistol", "Very Fresh Noodles"], "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Chelsea%20Market%2C%20New%20York%2C%20NY", "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=Chelsea%20Market%2C%20New%20York%2C%20NY"}, {"area": "Hudson Yards", "name": "Edge", "tag": "야외 전망대·유리바닥", "budget": "공식 사이트 기준 약 $40부터 / 수수료 가능", "time": "1~1.5시간", "best": "해질녘 인기. 바람 강한 날 체감 추움", "desc": "Hudson Yards의 야외 전망대. 유리 바닥과 돌출된 전망 구조가 특징입니다.", "tips": ["고소공포가 있으면 부담될 수 있습니다.", "High Line과 연결해 걷기 좋습니다.", "바람이 강한 날은 옷차림에 유의하세요."], "map": "Edge NYC, New York, NY", "official": "https://www.edgenyc.com/get-tickets/", "nearFood": ["Mercado Little Spain", "Peak with Priceless", "Daily Provisions Hudson Yards"], "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Edge%20NYC%2C%20New%20York%2C%20NY", "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=Edge%20NYC%2C%20New%20York%2C%20NY"}, {"area": "SoHo/West Village", "name": "SoHo & Greenwich Village", "tag": "쇼핑·카페·거리", "budget": "무료 / 쇼핑·식비 별도", "time": "2~4시간", "best": "오후 카페·쇼핑 후 저녁 식사", "desc": "SoHo는 쇼핑과 건축, Greenwich Village는 감성적인 거리와 맛집이 강점입니다. 두 명이 천천히 걷고 사진 찍기 좋습니다.", "tips": ["쇼핑백이 많아지면 택시/우버 이동 고려.", "인기 레스토랑은 예약 또는 오픈런이 필요할 수 있습니다.", "밤에는 큰길과 사람 많은 거리 위주로 이동하세요."], "map": "SoHo New York, NY", "official": "https://www.nyctourism.com/new-york/manhattan/soho/", "nearFood": ["Buvette New York", "L’Industrie Pizzeria West Village", "Dominique Ansel Bakery"], "mapsUrl": "https://www.google.com/maps/search/?api=1&query=SoHo%20New%20York%2C%20NY", "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=SoHo%20New%20York%2C%20NY"}, {"area": "Brooklyn", "name": "Williamsburg", "tag": "브루클린 감성·카페·빈티지", "budget": "무료 / 식비·쇼핑 별도", "time": "2~4시간", "best": "주말 오후, 해질녘 East River 쪽 전망", "desc": "카페, 빈티지숍, 피자, 강변 뷰가 좋은 브루클린 인기 지역입니다. 맨해튼과 다른 분위기를 느끼기 좋습니다.", "tips": ["맨해튼 복귀 지하철 시간을 확인하세요.", "강변 Domino Park에서 사진 찍기 좋습니다.", "밤 늦게는 우버/택시 이동도 고려하세요."], "map": "Williamsburg, Brooklyn, NY", "official": "https://www.nyctourism.com/new-york/brooklyn/williamsburg/", "nearFood": ["L’Industrie Pizzeria Brooklyn", "Peter Luger Steak House", "Misi Brooklyn"], "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Williamsburg%2C%20Brooklyn%2C%20NY", "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=Williamsburg%2C%20Brooklyn%2C%20NY"}], "restaurants": [{"cat": "뉴욕 클래식", "name": "Joe’s Pizza", "area": "Greenwich Village / Times Square 등", "price": "$", "why": "뉴욕식 조각 피자를 빠르게 먹기 좋음. 첫 뉴욕 피자로 무난합니다.", "order": "Cheese slice, Pepperoni slice", "map": "Joe’s Pizza New York", "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Joe%E2%80%99s%20Pizza%20New%20York", "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=Joe%E2%80%99s%20Pizza%20New%20York"}, {"cat": "뉴욕 클래식", "name": "Katz’s Delicatessen", "area": "Lower East Side", "price": "$$", "why": "파스트라미 샌드위치로 유명한 뉴욕 클래식. 관광 코스로도 강합니다.", "order": "Pastrami on rye, Pickles", "map": "Katz’s Delicatessen New York", "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Katz%E2%80%99s%20Delicatessen%20New%20York", "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=Katz%E2%80%99s%20Delicatessen%20New%20York"}, {"cat": "뉴욕 클래식", "name": "Russ & Daughters", "area": "Lower East Side", "price": "$$", "why": "베이글·훈제연어 계열을 경험하기 좋은 오래된 명소입니다.", "order": "Classic bagel with lox, Cream cheese", "map": "Russ & Daughters New York", "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Russ%20%26%20Daughters%20New%20York", "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=Russ%20%26%20Daughters%20New%20York"}, {"cat": "간편·가성비", "name": "Los Tacos No. 1", "area": "Chelsea Market / Times Square 등", "price": "$", "why": "관광 동선 중 빠르고 만족도 높은 타코. Chelsea Market 코스와 특히 잘 맞습니다.", "order": "Adobada taco, Carne asada taco", "map": "Los Tacos No. 1 NYC", "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Los%20Tacos%20No.%201%20NYC", "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=Los%20Tacos%20No.%201%20NYC"}, {"cat": "피자", "name": "L’Industrie Pizzeria", "area": "Williamsburg / West Village", "price": "$", "why": "최근 뉴욕 피자 추천 리스트에 자주 오르는 인기 슬라이스 피자.", "order": "Burrata slice, Margherita slice", "map": "L’Industrie Pizzeria New York", "mapsUrl": "https://www.google.com/maps/search/?api=1&query=L%E2%80%99Industrie%20Pizzeria%20New%20York", "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=L%E2%80%99Industrie%20Pizzeria%20New%20York"}, {"cat": "브런치·카페", "name": "Buvette", "area": "West Village", "price": "$$", "why": "여성 2인 여행 브런치/와인바 분위기에 잘 맞는 West Village 인기 장소.", "order": "Croque monsieur, Waffle, Coffee", "map": "Buvette New York", "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Buvette%20New%20York", "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=Buvette%20New%20York"}, {"cat": "디저트", "name": "Levain Bakery", "area": "Upper West Side / NoHo 등", "price": "$", "why": "큼직한 쿠키로 유명. 센트럴파크·AMNH 동선에 넣기 좋습니다.", "order": "Chocolate chip walnut cookie", "map": "Levain Bakery New York", "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Levain%20Bakery%20New%20York", "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=Levain%20Bakery%20New%20York"}, {"cat": "베이글", "name": "Ess-a-Bagel", "area": "Midtown 등", "price": "$", "why": "뉴욕 베이글을 든든하게 먹기 좋은 선택지. 아침 일정에 적합합니다.", "order": "Everything bagel with scallion cream cheese", "map": "Ess-a-Bagel New York", "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Ess-a-Bagel%20New%20York", "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=Ess-a-Bagel%20New%20York"}, {"cat": "차이나타운", "name": "Dim Sum Go Go", "area": "Chinatown", "price": "$$", "why": "미쉐린 Bib Gourmand 목록에도 오른 딤섬 선택지. 차이나타운 코스에 좋습니다.", "order": "Dim sum sampler, Shrimp dumplings", "map": "Dim Sum Go Go New York", "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Dim%20Sum%20Go%20Go%20New%20York", "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=Dim%20Sum%20Go%20Go%20New%20York"}, {"cat": "캐주얼 추천", "name": "Thai Diner", "area": "Nolita", "price": "$$", "why": "미쉐린 Bib Gourmand에 포함된 태국식 캐주얼 다이너. 예약/대기 가능성 있습니다.", "order": "Thai tea babka, Uncle Boons khao soi", "map": "Thai Diner New York", "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Thai%20Diner%20New%20York", "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=Thai%20Diner%20New%20York"}, {"cat": "디저트", "name": "Magnolia Bakery", "area": "Rockefeller / Grand Central 등", "price": "$", "why": "록펠러센터·그랜드센트럴 근처에서 간단히 들르기 좋은 디저트.", "order": "Banana pudding", "map": "Magnolia Bakery New York", "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Magnolia%20Bakery%20New%20York", "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=Magnolia%20Bakery%20New%20York"}, {"cat": "브루클린", "name": "Time Out Market New York", "area": "DUMBO", "price": "$~$$", "why": "DUMBO 사진 코스 후 여러 음식을 한 곳에서 고르기 편합니다.", "order": "원하는 매장별 주문", "map": "Time Out Market New York Dumbo", "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Time%20Out%20Market%20New%20York%20Dumbo", "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=Time%20Out%20Market%20New%20York%20Dumbo"}, {"cat": "스테이크", "name": "Peter Luger Steak House", "area": "Williamsburg", "price": "$$$", "why": "브루클린의 클래식 스테이크하우스. 예산을 크게 잡는 식사에 적합합니다.", "order": "Steak for two", "map": "Peter Luger Steak House Brooklyn", "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Peter%20Luger%20Steak%20House%20Brooklyn", "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=Peter%20Luger%20Steak%20House%20Brooklyn"}, {"cat": "한식·편한식사", "name": "Koreatown 32nd Street", "area": "Midtown", "price": "$~$$", "why": "시차·피로가 있을 때 한식으로 회복하기 좋은 구역. Empire State Building과 가깝습니다.", "order": "곰탕, 순두부, 분식, BBQ 등", "map": "Koreatown 32nd Street New York", "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Koreatown%2032nd%20Street%20New%20York", "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=Koreatown%2032nd%20Street%20New%20York"}], "phrases": [{"cat": "택시·우버", "ko": "이 주소로 가 주세요.", "en": "Could you take us to this address, please?", "pron": "쿠쥬 테이크 어스 투 디스 어드레스, 플리즈?", "big": "TAKE US TO THIS ADDRESS, PLEASE."}, {"cat": "택시·우버", "ko": "여기서 내려 주세요.", "en": "Could you drop us off here, please?", "pron": "쿠쥬 드랍 어스 오프 히어, 플리즈?", "big": "DROP US OFF HERE, PLEASE."}, {"cat": "택시·우버", "ko": "트렁크 열어주실 수 있나요?", "en": "Could you open the trunk, please?", "pron": "쿠쥬 오픈 더 트렁크, 플리즈?", "big": "OPEN THE TRUNK, PLEASE."}, {"cat": "택시·우버", "ko": "카드로 결제할 수 있나요?", "en": "Can I pay by card?", "pron": "캔 아이 페이 바이 카드?", "big": "CAN I PAY BY CARD?"}, {"cat": "택시·우버", "ko": "저희가 이 차를 예약한 게 맞나요?", "en": "Is this the car for my ride?", "pron": "이즈 디스 더 카 포 마이 라이드?", "big": "IS THIS THE CAR FOR MY RIDE?"}, {"cat": "택시·우버", "ko": "기사님 성함이 어떻게 되세요?", "en": "What is your name?", "pron": "왓 이즈 유어 네임?", "big": "WHAT IS YOUR NAME?"}, {"cat": "택시·우버", "ko": "저희 둘이 같이 갈 거예요.", "en": "The two of us are riding together.", "pron": "더 투 어브 어스 아 라이딩 투게더.", "big": "THE TWO OF US ARE RIDING TOGETHER."}, {"cat": "택시·우버", "ko": "고속도로 통행료가 포함되어 있나요?", "en": "Are tolls included?", "pron": "아 톨즈 인클루디드?", "big": "ARE TOLLS INCLUDED?"}, {"cat": "길찾기", "ko": "지하철역이 어디인가요?", "en": "Where is the nearest subway station?", "pron": "웨어 이즈 더 니어리스트 서브웨이 스테이션?", "big": "WHERE IS THE NEAREST SUBWAY STATION?"}, {"cat": "길찾기", "ko": "이 방향이 맞나요?", "en": "Is this the right way?", "pron": "이즈 디스 더 라이트 웨이?", "big": "IS THIS THE RIGHT WAY?"}, {"cat": "길찾기", "ko": "걸어서 얼마나 걸리나요?", "en": "How long does it take to walk there?", "pron": "하우 롱 더즈 잇 테이크 투 워크 데어?", "big": "HOW LONG DOES IT TAKE TO WALK THERE?"}, {"cat": "길찾기", "ko": "이 지하철이 타임스퀘어에 가나요?", "en": "Does this train go to Times Square?", "pron": "더즈 디스 트레인 고 투 타임스 스퀘어?", "big": "DOES THIS TRAIN GO TO TIMES SQUARE?"}, {"cat": "길찾기", "ko": "업타운 방향인가요, 다운타운 방향인가요?", "en": "Is this uptown or downtown?", "pron": "이즈 디스 업타운 오어 다운타운?", "big": "UPTOWN OR DOWNTOWN?"}, {"cat": "길찾기", "ko": "OMNY로 찍고 타면 되나요?", "en": "Can I tap with OMNY here?", "pron": "캔 아이 탭 위드 옴니 히어?", "big": "CAN I TAP WITH OMNY HERE?"}, {"cat": "길찾기", "ko": "화장실이 어디인가요?", "en": "Where is the restroom?", "pron": "웨어 이즈 더 레스트룸?", "big": "WHERE IS THE RESTROOM?"}, {"cat": "식당", "ko": "두 명 자리 있나요?", "en": "Table for two, please.", "pron": "테이블 포 투, 플리즈.", "big": "TABLE FOR TWO, PLEASE."}, {"cat": "식당", "ko": "예약했어요.", "en": "I have a reservation.", "pron": "아이 해브 어 레저베이션.", "big": "I HAVE A RESERVATION."}, {"cat": "식당", "ko": "추천 메뉴가 뭐예요?", "en": "What do you recommend?", "pron": "왓 두 유 레커멘드?", "big": "WHAT DO YOU RECOMMEND?"}, {"cat": "식당", "ko": "이거 하나, 이거 하나 주세요.", "en": "We’ll have one of this and one of this.", "pron": "윌 해브 원 어브 디스 앤 원 어브 디스.", "big": "ONE OF THIS AND ONE OF THIS, PLEASE."}, {"cat": "식당", "ko": "물을 받을 수 있을까요?", "en": "Could we have some water, please?", "pron": "쿠드 위 해브 썸 워터, 플리즈?", "big": "WATER, PLEASE."}, {"cat": "식당", "ko": "얼음 없이 주세요.", "en": "No ice, please.", "pron": "노 아이스, 플리즈.", "big": "NO ICE, PLEASE."}, {"cat": "식당", "ko": "계산서 주세요.", "en": "Could we get the check, please?", "pron": "쿠드 위 겟 더 체크, 플리즈?", "big": "CHECK, PLEASE."}, {"cat": "식당", "ko": "따로 계산할 수 있나요?", "en": "Can we split the bill?", "pron": "캔 위 스플릿 더 빌?", "big": "CAN WE SPLIT THE BILL?"}, {"cat": "식당", "ko": "포장해 주실 수 있나요?", "en": "Could you pack this to go?", "pron": "쿠쥬 팩 디스 투 고?", "big": "PACK THIS TO GO, PLEASE."}, {"cat": "식당", "ko": "팁은 포함되어 있나요?", "en": "Is the tip included?", "pron": "이즈 더 팁 인클루디드?", "big": "IS THE TIP INCLUDED?"}, {"cat": "쇼핑", "ko": "이거 얼마예요?", "en": "How much is this?", "pron": "하우 머치 이즈 디스?", "big": "HOW MUCH IS THIS?"}, {"cat": "쇼핑", "ko": "다른 사이즈 있나요?", "en": "Do you have this in another size?", "pron": "두 유 해브 디스 인 어나더 사이즈?", "big": "ANOTHER SIZE?"}, {"cat": "쇼핑", "ko": "입어봐도 되나요?", "en": "Can I try this on?", "pron": "캔 아이 트라이 디스 온?", "big": "CAN I TRY THIS ON?"}, {"cat": "쇼핑", "ko": "영수증 주세요.", "en": "Could I get a receipt, please?", "pron": "쿠드 아이 겟 어 리싯, 플리즈?", "big": "RECEIPT, PLEASE."}, {"cat": "쇼핑", "ko": "봉투 필요 없어요.", "en": "I don’t need a bag, thank you.", "pron": "아이 돈 니드 어 백, 땡큐.", "big": "NO BAG, THANK YOU."}, {"cat": "쇼핑", "ko": "환불/교환이 가능한가요?", "en": "Can I return or exchange this?", "pron": "캔 아이 리턴 오어 익스체인지 디스?", "big": "RETURN OR EXCHANGE?"}, {"cat": "호텔", "ko": "체크인하고 싶어요.", "en": "I’d like to check in, please.", "pron": "아이드 라이크 투 체크 인, 플리즈.", "big": "CHECK IN, PLEASE."}, {"cat": "호텔", "ko": "짐을 맡길 수 있나요?", "en": "Can we leave our luggage here?", "pron": "캔 위 리브 아워 러기지 히어?", "big": "CAN WE LEAVE OUR LUGGAGE HERE?"}, {"cat": "호텔", "ko": "체크아웃 시간을 알려주세요.", "en": "What time is check-out?", "pron": "왓 타임 이즈 체크아웃?", "big": "WHAT TIME IS CHECK-OUT?"}, {"cat": "호텔", "ko": "방에 문제가 있어요.", "en": "There is a problem with our room.", "pron": "데어 이즈 어 프라블럼 위드 아워 룸.", "big": "PROBLEM WITH OUR ROOM."}, {"cat": "호텔", "ko": "에어컨/히터가 작동하지 않아요.", "en": "The air conditioner/heater isn’t working.", "pron": "디 에어 컨디셔너/히터 이즌트 워킹.", "big": "AC/HEATER ISN’T WORKING."}, {"cat": "호텔", "ko": "수건을 더 받을 수 있나요?", "en": "Could we get more towels?", "pron": "쿠드 위 겟 모어 타월즈?", "big": "MORE TOWELS, PLEASE."}, {"cat": "안전·긴급", "ko": "도와주세요.", "en": "Please help us.", "pron": "플리즈 헬프 어스.", "big": "PLEASE HELP US."}, {"cat": "안전·긴급", "ko": "경찰을 불러주세요.", "en": "Please call the police.", "pron": "플리즈 콜 더 폴리스.", "big": "PLEASE CALL THE POLICE."}, {"cat": "안전·긴급", "ko": "구급차를 불러주세요.", "en": "Please call an ambulance.", "pron": "플리즈 콜 언 앰뷸런스.", "big": "PLEASE CALL AN AMBULANCE."}, {"cat": "안전·긴급", "ko": "저희를 따라오지 마세요.", "en": "Please stop following us.", "pron": "플리즈 스탑 팔로잉 어스.", "big": "STOP FOLLOWING US."}, {"cat": "안전·긴급", "ko": "저희는 괜찮습니다. 필요 없어요.", "en": "We’re okay. We don’t need anything.", "pron": "위어 오케이. 위 돈 니드 애니씽.", "big": "WE’RE OKAY. NO, THANK YOU."}, {"cat": "안전·긴급", "ko": "친구를 기다리고 있어요.", "en": "We’re waiting for our friend.", "pron": "위어 웨이팅 포 아워 프렌드.", "big": "WE’RE WAITING FOR OUR FRIEND."}, {"cat": "안전·긴급", "ko": "가까운 큰길로 가고 싶어요.", "en": "We want to go to a main street.", "pron": "위 원트 투 고 투 어 메인 스트리트.", "big": "WE WANT TO GO TO A MAIN STREET."}, {"cat": "안전·긴급", "ko": "휴대폰을 잃어버렸어요.", "en": "I lost my phone.", "pron": "아이 로스트 마이 폰.", "big": "I LOST MY PHONE."}, {"cat": "안전·긴급", "ko": "여권을 잃어버렸어요.", "en": "I lost my passport.", "pron": "아이 로스트 마이 패스포트.", "big": "I LOST MY PASSPORT."}, {"cat": "안전·긴급", "ko": "한국 영사관에 연락하고 싶어요.", "en": "I need to contact the Korean Consulate.", "pron": "아이 니드 투 컨택트 더 코리안 컨슬릿.", "big": "KOREAN CONSULATE, PLEASE."}, {"cat": "관광지", "ko": "사진 찍어주실 수 있나요?", "en": "Could you take a photo of us?", "pron": "쿠쥬 테이크 어 포토 어브 어스?", "big": "PHOTO OF US, PLEASE?"}, {"cat": "관광지", "ko": "입구가 어디인가요?", "en": "Where is the entrance?", "pron": "웨어 이즈 디 엔트런스?", "big": "WHERE IS THE ENTRANCE?"}, {"cat": "관광지", "ko": "티켓은 어디서 사나요?", "en": "Where can I buy tickets?", "pron": "웨어 캔 아이 바이 티켓츠?", "big": "WHERE CAN I BUY TICKETS?"}, {"cat": "관광지", "ko": "온라인 티켓이 있어요.", "en": "I have an online ticket.", "pron": "아이 해브 언 온라인 티켓.", "big": "I HAVE AN ONLINE TICKET."}, {"cat": "관광지", "ko": "이 줄이 맞나요?", "en": "Is this the right line?", "pron": "이즈 디스 더 라이트 라인?", "big": "IS THIS THE RIGHT LINE?"}, {"cat": "관광지", "ko": "얼마나 기다려야 하나요?", "en": "How long is the wait?", "pron": "하우 롱 이즈 더 웨이트?", "big": "HOW LONG IS THE WAIT?"}], "safety_tips": ["늦은 밤에는 지하철보다 우버/택시가 더 편하고 안전할 수 있습니다.", "우버 탑승 전 차량 번호판·기사 이름을 앱과 반드시 확인하세요.", "Times Square, Battery Park 주변 호객·비공식 티켓 판매는 피하세요.", "지갑·휴대폰은 외투 주머니보다 크로스백 앞쪽에 보관하세요.", "둘이 떨어져 움직이지 않고, 화장실/계산/사진 요청도 같이 움직이는 방식이 좋습니다.", "센트럴파크·브루클린 일부 지역은 해진 뒤 깊은 골목보다 큰길 위주로 이동하세요."], "transit": [{"title": "지하철/버스 기본", "body": "뉴욕 MTA 지하철·로컬버스 기본 요금은 $3 수준입니다. OMNY 단말기에 신용카드/애플페이/구글페이를 탭하면 됩니다."}, {"title": "공항 이동", "body": "JFK↔맨해튼 택시는 정액요금에 통행료·팁·수수료가 추가됩니다. 우버/리프트는 시간대별 변동이 커서 앱에서 비교하세요."}, {"title": "동선 감각", "body": "맨해튼은 Uptown=북쪽, Downtown=남쪽. 지하철 플랫폼 방향을 꼭 확인하세요."}, {"title": "여자 2명 여행 팁", "body": "밤 늦게 낯선 동네로 이동할 때는 가까운 역에서 오래 걷기보다 목적지 앞까지 차량 이동을 고려하세요."}], "updated": "2026-05-08"};
+let state = { tab:'home', area:'전체', phraseCat:'전체', foodCat:'전체', q:'' };
+let favorites = JSON.parse(localStorage.getItem('nycPhraseFavs')||'[]');
+
+const $ = sel => document.querySelector(sel);
+const $$ = sel => [...document.querySelectorAll(sel)];
+function norm(s){ return (s||'').toString().toLowerCase().replace(/\s+/g,' '); }
+function match(obj){
+  const q = norm(state.q);
+  if(!q) return true;
+  return norm(JSON.stringify(obj)).includes(q);
+}
+function unique(arr){ return ['전체', ...Array.from(new Set(arr))]; }
+function pillHtml(items, active, fn){
+  return items.map(x=>`<button class="pill ${x===active?'active':''}" onclick="${fn}('${x.replace(/'/g,"\'")}')">${x}</button>`).join('');
+}
+function setArea(x){state.area=x; renderLandmarks();}
+function setPhraseCat(x){state.phraseCat=x; renderPhrases();}
+function setFoodCat(x){state.foodCat=x; renderRestaurants();}
+function goTab(tab){
+  state.tab=tab;
+  $$('.panel').forEach(p=>p.classList.toggle('active', p.id===tab));
+  $$('.tab').forEach(t=>t.classList.toggle('active', t.dataset.tab===tab));
+  window.scrollTo({top:0, behavior:'smooth'});
+  if(tab==='fav') renderFavorites();
+}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>goTab(t.dataset.tab)));
+$('#globalSearch').addEventListener('input', e=>{ state.q=e.target.value; renderAll(); });
+
+function renderHomeUrgent(){
+  const urgent = DATA.phrases.filter(p=>['택시·우버','안전·긴급','식당'].includes(p.cat)).slice(0,6);
+  $('#urgentPhrases').innerHTML = urgent.map(phraseCard).join('');
+}
+function renderLandmarks(){
+  const areas = unique(DATA.landmarks.map(x=>x.area));
+  $('#areaFilters').innerHTML = pillHtml(areas, state.area, 'setArea');
+  let list = DATA.landmarks.filter(x=>(state.area==='전체'||x.area===state.area)&&match(x));
+  $('#guideCount').textContent = list.length+'곳';
+  $('#landmarkList').innerHTML = list.length ? list.map(l=>`
+    <article class="card">
+      <div class="card-top">
+        <div><span class="badge">${l.area}</span><h3 class="name">${l.name}</h3><div class="tag">${l.tag}</div></div>
+      </div>
+      <p class="desc">${l.desc}</p>
+      <div class="meta"><div><b>예상 비용</b><span>${l.budget}</span></div><div><b>소요 시간</b><span>${l.time}</span></div><div><b>추천 시간</b><span>${l.best}</span></div><div><b>근처 맛집</b><span>${l.nearFood.slice(0,2).join(', ')}</span></div></div>
+      <ul class="tips">${l.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+      <div class="chipline">${l.nearFood.map(f=>`<span class="chip">${f}</span>`).join('')}</div>
+      <div class="actions"><a class="btn primary" target="_blank" href="${l.dirUrl}">길찾기</a><a class="btn secondary" target="_blank" href="${l.mapsUrl}">Google Maps</a><a class="btn light" target="_blank" href="${l.official}">공식/예약</a></div>
+    </article>`).join('') : `<div class="empty">검색 결과가 없습니다.</div>`;
+}
+function phraseCard(p){
+  const on = favorites.includes(p.en);
+  return `<article class="phrase-card">
+    <div class="card-top"><span class="badge">${p.cat}</span><button class="favorite ${on?'on':''}" onclick="toggleFav('${p.en.replace(/'/g,"\'")}')">★</button></div>
+    <div class="ko">${p.ko}</div><div class="en">${p.en}</div><div class="pron">${p.pron}</div>
+    <div class="actions"><button class="btn primary" onclick="openBig('${(p.big||p.en).replace(/'/g,"\'")}','${p.ko.replace(/'/g,"\'")}')">크게 보여주기</button><button class="btn secondary" onclick="speak('${p.en.replace(/'/g,"\'")}')">영어 듣기</button><button class="btn light" onclick="copyText('${p.en.replace(/'/g,"\'")}')">복사</button></div>
+  </article>`;
+}
+function renderPhrases(){
+  const cats = unique(DATA.phrases.map(x=>x.cat));
+  $('#phraseFilters').innerHTML = pillHtml(cats, state.phraseCat, 'setPhraseCat');
+  let list = DATA.phrases.filter(x=>(state.phraseCat==='전체'||x.cat===state.phraseCat)&&match(x));
+  $('#phraseCount').textContent = list.length+'문장';
+  $('#phraseList').innerHTML = list.length ? list.map(phraseCard).join('') : `<div class="empty">검색 결과가 없습니다.</div>`;
+}
+function renderRestaurants(){
+  const cats = unique(DATA.restaurants.map(x=>x.cat));
+  $('#foodFilters').innerHTML = pillHtml(cats, state.foodCat, 'setFoodCat');
+  let list = DATA.restaurants.filter(x=>(state.foodCat==='전체'||x.cat===state.foodCat)&&match(x));
+  $('#foodCount').textContent = list.length+'곳';
+  $('#restaurantList').innerHTML = list.length ? list.map(r=>`
+    <article class="card restaurant">
+      <div class="card-top"><div><span class="badge">${r.cat}</span><h3 class="name">${r.name}</h3><div class="tag">${r.area}</div></div><span class="price">${r.price}</span></div>
+      <p class="desc">${r.why}</p>
+      <div class="meta"><div><b>추천 주문</b><span>${r.order}</span></div><div><b>용도</b><span>${r.cat}</span></div></div>
+      <div class="actions"><a class="btn primary" target="_blank" href="${r.dirUrl}">길찾기</a><a class="btn secondary" target="_blank" href="${r.mapsUrl}">Google Maps</a><button class="btn light" onclick="copyText('${r.name.replace(/'/g,"\'")}')">이름 복사</button></div>
+    </article>`).join('') : `<div class="empty">검색 결과가 없습니다.</div>`;
+}
+function renderSafety(){
+  $('#safetyTips').innerHTML = DATA.safety_tips.map((t,i)=>`<div class="card"><span class="badge">Tip ${i+1}</span><p class="desc" style="margin:0">${t}</p></div>`).join('');
+  $('#transitList').innerHTML = DATA.transit.map(t=>`<div class="card"><h3 class="name">${t.title}</h3><p class="desc">${t.body}</p></div>`).join('');
+  $('#myMemo').value = localStorage.getItem('nycTravelMemo')||'';
+}
+function toggleFav(en){
+  if(favorites.includes(en)) favorites = favorites.filter(x=>x!==en); else favorites.push(en);
+  localStorage.setItem('nycPhraseFavs', JSON.stringify(favorites));
+  renderPhrases(); renderHomeUrgent(); renderFavorites();
+}
+function renderFavorites(){
+  const list = DATA.phrases.filter(p=>favorites.includes(p.en) && match(p));
+  $('#favoriteList').innerHTML = list.length ? list.map(phraseCard).join('') : `<div class="empty">즐겨찾기한 회화가 없습니다.<br/>회화 탭에서 ★를 눌러 저장하세요.</div>`;
+}
+function openBig(text, ko){
+  $('#modalText').innerText=text; $('#modalKo').innerText=ko||''; $('#bigModal').classList.add('active');
+}
+function closeBig(){ $('#bigModal').classList.remove('active'); }
+function speak(text){
+  if(!('speechSynthesis' in window)) { alert('이 브라우저에서는 음성 기능을 지원하지 않습니다.'); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = 0.86; u.pitch = 1;
+  speechSynthesis.speak(u);
+}
+async function copyText(text){
+  try { await navigator.clipboard.writeText(text); } catch(e) {}
+  showToast('복사했어요');
+}
+function showToast(text='완료'){ const toast=$('#toast'); toast.innerText=text; toast.classList.add('show'); setTimeout(()=>toast.classList.remove('show'),1200); }
+function saveMemo(){ localStorage.setItem('nycTravelMemo',$('#myMemo').value); showToast('메모 저장됨'); }
+function clearMemo(){ $('#myMemo').value=''; localStorage.removeItem('nycTravelMemo'); }
+function renderAll(){ renderHomeUrgent(); renderLandmarks(); renderPhrases(); renderRestaurants(); renderSafety(); renderFavorites(); }
+renderAll();
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js')); }
+</script>
+</body>
+</html>
