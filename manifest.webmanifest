@@ -1,22 +1,15 @@
 {
-  "name": "NYC 여행 가이드 · 회화 · 맛집",
-  "short_name": "NYC 가이드",
-  "description": "뉴욕 여행 랜드마크, 회화, 맛집, 안전 팁을 담은 현장용 PWA",
+  "name": "NYC 2인 여행 가이드",
+  "short_name": "NYC Guide",
+  "description": "뉴욕 여행 일정표 기반 가이드, Google Maps 연동 맛집, 현장 회화, 음성 통역 보조 PWA",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f8ff",
-  "theme_color": "#0f3b82",
-  "lang": "ko",
+  "background_color": "#f6f7fb",
+  "theme_color": "#0f172a",
+  "orientation": "portrait",
   "icons": [
-    {
-      "src": "icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
+    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
+    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
   ]
 }
